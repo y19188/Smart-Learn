@@ -1,0 +1,55 @@
+@baseUrl = http://127.0.0.1:8001
+@clientId = 16fbf682-441a-4d3c-89ef-c275e1f954ed
+@sessionId = 在此填写创建会话接口返回的session_id
+@requestId = 在此填写流式meta事件返回的request_id
+
+### 存活检查
+GET {{baseUrl}}/api/health
+
+### 依赖就绪
+GET {{baseUrl}}/api/health/ready
+
+### 学科列表
+GET {{baseUrl}}/api/subjects
+X-Client-Id: {{clientId}}
+
+### 创建会话
+POST {{baseUrl}}/api/sessions
+X-Client-Id: {{clientId}}
+Content-Type: application/json
+
+{"title":"新会话"}
+
+### 会话列表；下一页添加 &cursor=next_cursor
+GET {{baseUrl}}/api/sessions?limit=20
+X-Client-Id: {{clientId}}
+
+### 历史消息；下一页添加 &before_id=next_before_id
+GET {{baseUrl}}/api/sessions/{{sessionId}}/messages?limit=20
+X-Client-Id: {{clientId}}
+
+### 即时问答
+POST {{baseUrl}}/api/chat
+X-Client-Id: {{clientId}}
+Content-Type: application/json
+
+{"session_id":"{{sessionId}}","question":"什么是大语言模型？","subjects":["ai"]}
+
+### SSE 流式问答
+POST {{baseUrl}}/api/chat/stream
+X-Client-Id: {{clientId}}
+Content-Type: application/json
+
+{"session_id":"{{sessionId}}","question":"什么是大语言模型？","subjects":["ai"]}
+
+### 停止生成
+POST {{baseUrl}}/api/chat/stream/{{requestId}}/stop
+X-Client-Id: {{clientId}}
+
+### 清除历史，保留会话
+DELETE {{baseUrl}}/api/sessions/{{sessionId}}/messages
+X-Client-Id: {{clientId}}
+
+### 删除会话及其消息
+DELETE {{baseUrl}}/api/sessions/{{sessionId}}
+X-Client-Id: {{clientId}}

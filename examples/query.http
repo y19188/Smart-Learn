@@ -1,0 +1,13 @@
+### 服务存活
+GET http://127.0.0.1:8001/api/health
+
+### 本地关键词检索资料，返回去重后的父块；不调用模型
+POST http://127.0.0.1:8001/api/query
+Content-Type: application/json
+
+{
+  "question": "什么是大语言模型？",
+  "subjects": ["ai"],
+  "top_k": 10,
+  "parent_limit": 3
+}

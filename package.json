@@ -1,0 +1,12 @@
+{
+  "name": "edu-rag-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/frontend.test.mjs",
+    "test:browser": "node tests/browser_integration.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

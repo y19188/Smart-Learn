@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Smart-Learn 智能学习助手，结合课程资料与通用知识，解答你的学习问题。">
+  <title>Smart-Learn · 智能学习助手</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/highlight.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-9 9 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+    <symbol id="i-graduate" viewBox="0 0 24 24"><path d="m12 3 11 6-11 6L1 9l11-6Zm-7 9v6c4 3 10 3 14 0v-6m3-2v8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-10.5-10.5A9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H4v20h16V8l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M2 6c5-1 9 1 12.6 3.7v18C10.8 25 7.2 23.3 2 24zm28 0v18c-5-.7-9 1-12.6 3.7v-18C21 7 25 5 30 6Z"/><path d="M16 9Q15.6 3.2 10 2c3-.6 5 0 6 1.5C18 1.8 20 1 22 1.7Q17 3 16 9" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8.3 8.3 0 0 0-14-4L3.5 9m0-5v5h5M4 14a8.3 8.3 0 0 0 14 4l2.5-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4m-2-4v-6l-2-2m2 2 2-2"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol>
+    <symbol id="i-stream" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></symbol>
+  </svg>
+  <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="关闭会话列表" hidden></button>
+  <aside id="sidebar" class="sidebar" aria-label="会话导航">
+    <div class="brand">
+      <img src="/static/favicon.svg" width="36" height="36" alt=""><strong>Smart-Learn</strong>
+      <button id="close-sidebar" class="icon-button mobile-only" aria-label="关闭会话列表"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <button id="new-session" class="new-session"><svg class="icon"><use href="#i-plus"/></svg>新建会话</button>
+    <label class="session-search"><svg class="icon"><use href="#i-search"/></svg><input id="session-search" type="search" placeholder="搜索会话" aria-label="搜索已加载的会话" autocomplete="off"></label>
+    <div class="nav-caption"><span>最近会话</span><span id="session-count">0</span></div>
+    <nav id="session-list" class="session-list" aria-label="最近会话"></nav>
+    <button id="more-sessions" class="more-sessions" hidden>加载更多会话</button>
+    <div class="library-card">
+      <span class="library-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+      <div><strong>课程资料库</strong><span id="library-info">正在连接资料库</span></div>
+      <span id="health-status" class="health-status" role="status"><span class="status-dot"></span><span class="sr-only">连接中</span></span>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar controls-bar">
+      <div class="page-heading">
+        <button id="open-sidebar" class="icon-button mobile-only" aria-label="打开会话列表" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <h1 id="session-title">新会话</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="answer-mode" role="group" aria-label="回答模式">
+          <button type="button" data-mode="stream" aria-pressed="true" class="active" title="逐字显示回答"><svg class="icon"><use href="#i-stream"/></svg>流式回答</button>
+          <button type="button" data-mode="instant" aria-pressed="false" title="一次显示完整回答">即时回答</button>
+        </div>
+        <button id="theme-toggle" class="icon-button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon moon"><use href="#i-theme"/></svg><svg class="icon sun"><use href="#i-light"/></svg></button>
+        <button id="clear-history" class="icon-button" aria-label="清除历史" title="清除当前会话历史" hidden><svg class="icon"><use href="#i-trash"/></svg></button>
+      </div>
+    </header>
+    <div id="message-scroll" class="message-scroll">
+      <button id="load-history" class="load-history" hidden>加载更早的消息</button>
+      <section id="welcome" class="welcome" aria-label="开始学习问答">
+        <div class="intro">
+          <div><h2>今天想学<span>点什么？</span></h2><p>从一个问题开始，探索课程里的知识。</p></div>
+          <img class="welcome-emblem" src="/static/study.svg" width="300" height="164" alt="">
+        </div>
+        <div id="welcome-input">
+          <div class="composer-area" id="composer-area">
+            <button id="scroll-bottom" class="scroll-bottom" hidden>回到最新消息</button>
+            <form id="chat-form" class="composer">
+              <label class="sr-only" for="question">问题输入</label>
+              <textarea id="question" placeholder="输入学习问题，或从下方挑一个话题…" rows="2" maxlength="2000" aria-label="问题输入" aria-describedby="input-hint input-error"></textarea>
+              <div id="input-error" class="input-error" role="alert" hidden></div>
+              <div class="composer-bottom">
+                <div id="subjects" class="subject-chips" role="group" aria-label="选择学科"><button type="button" class="subject-chip active" aria-pressed="true" data-code="">全部</button></div>
+                <span id="character-count" hidden></span>
+                <button id="stop-generation" type="button" class="stop-button" hidden><span class="stop-square"></span><span>停止生成</span></button>
+                <button id="send-message" type="submit" class="send-button" disabled aria-label="发送" title="发送 (Enter)"><svg class="icon"><use href="#i-send"/></svg></button>
+              </div>
+              <span id="input-hint" class="sr-only">Enter 发送，Shift + Enter 换行</span>
+            </form>
+          </div>
+        </div>
+        <div id="initial-error" class="initial-error" hidden><span>暂时无法连接服务</span><button id="reconnect" class="text-button">重新连接</button></div>
+        <div class="prompt-heading"><h3>试试这样问</h3><button id="shuffle" type="button"><svg class="icon"><use href="#i-refresh"/></svg>换一组</button></div>
+        <div class="suggestions" aria-live="polite"></div>
+      </section>
+      <section id="messages" class="messages" role="log" aria-label="问答消息" aria-live="polite" aria-relevant="additions text"></section>
+    </div>
+    <div id="chat-dock"></div>
+  </main>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><span class="dialog-icon"><svg class="icon"><use href="#i-trash"/></svg></span><h2 id="confirm-title">清除历史</h2><p id="confirm-description"></p><div class="dialog-actions"><button value="cancel" class="quiet-button" autofocus>取消</button><button id="confirm-submit" value="confirm" class="danger-button">确认清除</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/highlight.min.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

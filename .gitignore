@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.runtime-deps/
+.env
+logs/
+tmp/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+node_modules/
+.cache/
+documents/config.ini
+
+# Local course files, development notes and editor settings
+documents/data/
+documents/product_requirement_document.md
+documents/technical_design_document.md
+data/
+*.log
+.env.*
+.venv/
+.idea/
+.vscode/

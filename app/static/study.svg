@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 164" fill="none" stroke="#233560" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+  <g stroke="none">
+    <path fill="#dde8ff" opacity=".62" d="M29 153q-26-33 5-56C40 60 78 62 98 69c22-58 113-55 132 6 37-2 57 35 35 78Z"/>
+    <path fill="#94adf5" d="M25 122q-12-9-21-5 5 14 20 13m239-40q-4-18 14-23-1 15-14 23"/>
+    <path fill="#6184f7" d="M69 22q2 12 12 13-10 2-12 13-2-11-12-13 10-1 12-13M266 104q1 7 7 8-6 1-7 8-2-7-7-8 6-1 7-8"/>
+    <path fill="#ffb935" d="M207 9q2 12 12 14-10 2-12 13-2-11-12-13 10-2 12-14M15 76q2 9 9 10-7 2-9 10-2-8-9-10 8-1 9-10"/>
+    <circle cx="40" cy="58" r="3.5" fill="#ffad52"/><circle cx="177" cy="12" r="2.5" fill="#6e8dec"/>
+  </g>
+  <path d="M9 158h279" stroke="#879fd3" stroke-width="1.8"/>
+  <!-- A sprig of leaves in a small ceramic pot. -->
+  <path d="M45 128Q39 99 48 79m-5 39 17-18m-17 10L29 94"/>
+  <path fill="#85d3b1" d="M45 95Q31 73 55 62q7 21-10 33Zm-4 15Q23 108 22 87q20 2 19 23Zm8 3q1-22 21-22-2 19-21 22Z"/>
+  <path fill="#ffbd56" d="M26 124h39l-5 28q-1 6-7 6H38q-6 0-7-6Z"/>
+  <rect x="23" y="119" width="45" height="10" rx="4" fill="#ffd785"/>
+  <path d="m37 136 2 12" stroke="#fff1bb" stroke-width="4"/>
+  <!-- Tail curled up behind the books. -->
+  <path d="M208 112q45 7 31-36c-12-32 19-39 22-21 2 11-9 10-6 19q24 62-50 57Z" fill="#ffb064"/>
+  <path d="m240 81 15-6m-13 21 15-3m-15-31 15 5" stroke="#e57b45" stroke-width="5"/>
+  <path d="M215 107c18-46-54-76-85-27l-4 31" fill="#ffb566"/>
+  <path d="M179 58q-4 9-2 16m14-12q-5 8-4 14" stroke="#dc7847" stroke-width="5"/>
+  <rect x="81" y="131" width="164" height="26" rx="5" fill="#4b6eee"/>
+  <path d="M236 136H108q-8 8 0 16h128q-5-8 0-16Z" fill="#fffaf1"/>
+  <path d="M124 143h106m-92 4h54" stroke="#c0cce5" stroke-width="1.4"/>
+  <path d="M204 143v20l7-5 6 5v-20" fill="#ff965f" stroke-width="1.8"/>
+  <rect x="70" y="106" width="165" height="25" rx="5" fill="#91aeff"/>
+  <path d="M78 111h137q9 8 0 15H78q5-8 0-15Z" fill="white"/>
+  <path d="M84 118h120" stroke="#c5d1e8" stroke-width="1.7"/>
+  <!-- Sleeping tabby. -->
+  <path d="M89 76 86 43q0-6 6-3l24 14q13-5 29-1l19-18q5-4 6 4l3 30c12 22 0 37-35 38l-29-1q-35-3-20-30Z" fill="#ffb466"/>
+  <path d="M91 71 90 47l18 12m44-3 13-15 2 23" fill="#ff998c" stroke="none"/>
+  <path d="M92 97c-8-22 15-17 26-31q9-12 15-1c9 16 30 6 36 24 2 10-13 16-33 16-28 0-39-2-44-8" fill="#fffdf8" stroke="none"/>
+  <path d="m120 55 1 5m8-7v5m9-4-1 6" stroke="#df773e" stroke-width="3"/>
+  <path d="M102 80q6 8 14 0m24-1q7 8 14-1m-31 11q4 5 7 0 4 5 7-1m-7 0-3-3h6Z"/>
+  <path d="M97 88h6m52-2h6" stroke="#ffb1a1" stroke-width="4"/>
+  <path d="m94 89-15-2m15 8-12 3m83-11 14-4m-13 9 14 2" stroke-width="1.7"/>
+  <path d="M168 98q26-17 36 6c5 14-11 21-24 12q-3-8-15-7" fill="#fffdf7"/>
+  <path d="m191 116-1-5m7 4-2-5" stroke-width="1.6"/>
+  <path d="M92 102q-11 10 1 15 18 4 22-11" fill="#fffdf7"/>
+  <path d="m95 115 1-4m5 5 1-4" stroke-width="1.6"/>
+  <path d="M99 22h13l-12 12h14m10-27h8l-7 8h9" stroke="#6284e7" stroke-width="3"/>
+</svg>
